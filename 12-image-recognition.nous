@@ -1,0 +1,33 @@
+# An AI that sees: it learns to tell shapes apart in small 12 x 12 images.
+def drawing(kind):
+    img = [[random.random() * 0.25 for _ in range(12)] for _ in range(12)]
+    a, b, m = random.randint(0, 5), random.randint(0, 5), random.randint(5, 6)
+    for i in range(m + 1):
+        if kind == "square":
+            for x, y in [(a, b + i), (a + m, b + i), (a + i, b), (a + i, b + m)]: img[x][y] = 1
+        else if kind == "x":
+            img[a + i][b + i] = img[a + i][b + m - i] = 1
+        else:
+            img[a + m // 2][b + i] = img[a + i][b + m // 2] = 1
+    return img
+
+Y = [random.choice(["square", "x", "cross"]) for _ in range(300)]
+X = [drawing(y) for y in Y]
+
+model Eye:
+    input 12, 12
+    conv 8
+    pool 2
+    conv 16
+    pool 2
+    dense 3, softmax
+train Eye, X, Y, epochs=12
+print Eye, "correct:", round(100 * Eye.score(X, Y)), "%"
+
+app "The eye":
+    state picture = drawing("x")
+    title f"I see: {Eye(picture)}"
+    image picture, size=220
+    chart Eye.chances(picture), kind="bar"
+    button "Show another":
+        picture = drawing(random.choice(["square", "x", "cross"]))

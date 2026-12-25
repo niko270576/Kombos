@@ -1,0 +1,20 @@
+# Combine different AIs: ready-made ones, your own, and plain code.
+connect Smart, "claude"                       # a model you are connected to
+
+def rule(question):                           # plain code that answers like a model
+    return "We open at 9." if "time" in question else "I don't know."
+connect Fast, rule
+
+# A server compatible with OpenAI (LM Studio, vLLM, llama.cpp, any company):
+# connect Mine, url="http://localhost:1234/v1", model="name", key="KEY_VARIABLE_NAME"
+# A model from Hugging Face, on your computer:
+# connect Small, huggingface="Qwen/Qwen3-0.6B"
+
+def answer(question):
+    a = ask question using Fast
+    if a == "I don't know.":                  # the smart one only speaks when needed
+        a = ask question using Smart
+    return a
+
+print answer("What time do you open?")
+print answer("What is photosynthesis? One sentence.")

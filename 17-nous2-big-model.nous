@@ -1,0 +1,16 @@
+nous 2
+# A really big model. First look at the plan: it tells you how much memory, data and time it needs.
+# With several cards in one machine it uses them all by itself.
+# With several machines: connect them with Kombos Server and press "Run on all" in the Studio.
+# Training is saved often and continues where it stopped.
+
+model Giant:
+    size "1B"                     # 1B, 3B, 7B, 13B, 34B, 70B, 405B
+    experts 8, active=2           # Mixture of Experts: 8 experts, 2 work on each token
+
+plan Giant
+
+# Real data from Hugging Face (needs install("all")). Remove the # to start:
+# pages = hf_data("HuggingFaceFW/fineweb-edu", limit=2000000)
+# train Giant, pages, tokens=20_000_000_000
+# export Giant, quantize="q4_K_M"

@@ -1,0 +1,10 @@
+# Claude Code inside Python. If you have it installed, it does the work with your account.
+# Otherwise the Nous programmer does it, with whatever model you are connected to.
+# skill: correct-code
+
+print code "Make the file primes.py that prints the first 20 prime numbers", folder="project"
+
+# Then carry on with normal Python on whatever it made
+from pathlib import Path
+for file in Path("project").glob("*.py"):
+    print file.name, "-", len(file.read_text("utf-8").splitlines()), "lines"

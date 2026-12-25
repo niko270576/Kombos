@@ -1,0 +1,28 @@
+# Build your own AI: it learns to tell apart two groups of points
+# that no straight line can separate.
+X, Y = [], []
+for i in range(300):
+    angle, ring = random.random() * 6.28, random.choice([1, 2.2])
+    radius = ring + random.gauss(0, 0.15)
+    X.append([radius * math.cos(angle), radius * math.sin(angle)])
+    Y.append("inside" if ring == 1 else "outside")
+
+model Brain:
+    input 2
+    dense 24, relu
+    dense 24, relu
+    dense 2, softmax
+
+train Brain, X, Y, epochs=60
+print Brain, "correct:", round(100 * Brain.score(X, Y)), "%"
+
+app "My own AI":
+    title "Move the point and see what it thinks"
+    slider x "Horizontal", -3.0, 3.0, value=0.5
+    slider y "Vertical", -3.0, 3.0, value=0.5
+    canvas 360, 360:
+        for point, group in zip(X, Y):
+            circle 180 + point[0] * 58, 180 + point[1] * 58, 3, "#338ced" if group == "inside" else "#e76624"
+        circle 180 + x * 58, 180 + y * 58, 9, "white"
+    text "It says:", Brain([x, y]), size=22
+    chart Brain.chances([x, y]), kind="bar"

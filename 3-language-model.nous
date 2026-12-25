@@ -1,0 +1,16 @@
+# A small language model with a transformer, like the big chatbots but in miniature.
+# It learns letter by letter from the text you give it. Use your own with load_text("file.txt")
+my_text = """
+the cat sleeps in the sun. the dog runs in the garden. the cat drinks milk.
+the dog sleeps in the garden. the cat runs in the sun. the sun shines on the garden.
+""" * 6
+
+model Poet:
+    tokens my_text, context=32
+    embed 48
+    transformer 4, layers=2
+
+print Poet
+print "Before learning:", Poet.write("the cat", 50)
+train Poet, my_text, steps=250
+print "After learning:", Poet.write("the cat", 120, heat=0.5)

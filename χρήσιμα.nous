@@ -1,0 +1,36 @@
+"""Εργαλεία που χρησιμοποιεί μόνο του το AI: λογαριασμοί, ημερομηνία, σελίδες. Και οι εντολές επανάλαβε και ζάρι."""
+import ast as _ast
+import operator as _op
+from datetime import datetime as _datetime
+
+_πράξεις = {_ast.Add: _op.add, _ast.Sub: _op.sub, _ast.Mult: _op.mul, _ast.Div: _op.truediv, _ast.Mod: _op.mod, _ast.USub: _op.neg}
+
+συνάρτηση _βρες(ν):
+    αν isinstance(ν, _ast.Constant) και isinstance(ν.value, (int, float)): επέστρεψε ν.value
+    αν isinstance(ν, _ast.BinOp) και isinstance(ν.op, _ast.Pow):
+        α, β = _βρες(ν.left), _βρες(ν.right)
+        αν abs(β) > 100: ρίξε ValueError("πολύ μεγάλη δύναμη")
+        επέστρεψε α ** β
+    αν isinstance(ν, _ast.BinOp): επέστρεψε _πράξεις[type(ν.op)](_βρες(ν.left), _βρες(ν.right))
+    αν isinstance(ν, _ast.UnaryOp): επέστρεψε _πράξεις[type(ν.op)](_βρες(ν.operand))
+    ρίξε ValueError("μόνο αριθμοί και πράξεις")
+
+εργαλείο συνάρτηση υπολόγισε(πράξη: str):
+    "Κάνει αριθμητικές πράξεις με ακρίβεια, π.χ. (12.5 + 3) * 4"
+    επέστρεψε _βρες(_ast.parse(πράξη, mode="eval").body)
+
+εργαλείο συνάρτηση τώρα():
+    "Λέει τη σημερινή ημερομηνία και ώρα"
+    επέστρεψε _datetime.now().strftime("%d/%m/%Y %H:%M")
+
+εργαλείο συνάρτηση διάβασε_σελίδα(link: str):
+    "Διαβάζει το κείμενο μιας ιστοσελίδας"
+    import re
+    σελίδα = re.sub(r"(?is)<(script|style).*?</\1>", " ", fetch(link))
+    επέστρεψε re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", σελίδα))[:8000]
+
+εντολή επανάλαβε(φορές):
+    για _ι σε range(φορές): yield _ι
+
+εντολή ζάρι(πλευρές):
+    τύπωσε "Έφερες", random.randint(1, πλευρές)

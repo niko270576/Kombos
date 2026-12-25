@@ -1,0 +1,31 @@
+# Game: catch the stars with the arrow keys or the mouse.
+app "Catch the stars":
+    state player = 180
+    state stars = []
+    state points = 0
+    state lives = 5
+
+    every 0.03:
+        if lives > 0:
+            if pressed("ArrowLeft"): player -= 9
+            if pressed("ArrowRight"): player += 9
+            if mouse.down: player = mouse.x - 30
+            player = max(0, min(340, player))
+            if random.random() < 0.025: stars.append([random.randint(10, 390), 0])
+            for s in list(stars):
+                s[1] += 4 + points / 10
+                if s[1] > 280 and player - 10 < s[0] < player + 70:
+                    stars.remove(s)
+                    points += 1
+                else if s[1] > 300:
+                    stars.remove(s)
+                    lives -= 1
+
+    title f"Points {points}   Lives {max(0, lives)}"
+    canvas 400, 300, "#0b1026":
+        for s in stars:
+            circle s[0], s[1], 7, "#f7bd45"
+        rect player, 285, 60, 10, "#8f82ff"
+        if lives <= 0: write 130, 150, "Game over!", "white", 36
+    button "Again":
+        stars, points, lives = [], 0, 5

@@ -1,0 +1,16 @@
+# An app with fields, buttons, cards and a chart.
+app "My expenses":
+    state expenses = [["Supermarket", 45.0], ["Fuel", 30.0]]
+    title "My expenses"
+    row:
+        field what "What you bought"
+        field cost "How much", 0
+        button "Add":
+            if what:
+                expenses.append([what, float(cost)])
+                what, cost = "", 0
+    card f"Total: {sum(e[1] for e in expenses):.2f} €":
+        table expenses, head=["What", "Euros"]
+        chart dict(expenses), kind="pie"
+    button "Delete the last one", color="#a13a4e":
+        if expenses: expenses.pop()

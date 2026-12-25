@@ -1,0 +1,12 @@
+# An agent that writes programs, runs them and fixes its own mistakes.
+# It asks you before it writes or runs anything. It only works inside the "project" folder.
+space = workspace("project")
+
+agent Engineer:
+    goal """You write correct Python programs in .py files.
+    Write the file, run it, read the result and fix whatever is wrong."""
+    tools space.tools
+    steps 10
+
+task = input("What program do you want? ")
+print Engineer(task)

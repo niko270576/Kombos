@@ -1,0 +1,25 @@
+# docker compose up -d              στο δίκτυό σου, στη θύρα 8090
+# docker compose exec kombos python kombos_server.py number     δείχνει τον αριθμό του server
+# Βάλε τη διεύθυνση του μηχανήματος ώστε να μπει στον αριθμό:  KOMBOS_URL=http://192.168.1.10:8090 docker compose up -d
+services:
+  ollama:
+    image: ollama/ollama
+    volumes: [models:/root/.ollama]
+    restart: unless-stopped
+    # Με κάρτα NVIDIA βγάλε τα # από τις επόμενες γραμμές:
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices: [{driver: nvidia, count: all, capabilities: [gpu]}]
+  kombos:
+    build: .
+    environment:
+      OLLAMA_URL: http://ollama:11434
+      KOMBOS_URL: ${KOMBOS_URL:-http://localhost:8090}
+    ports: ["8090:8090"]
+    volumes: [data:/data]
+    depends_on: [ollama]
+    restart: unless-stopped
+volumes:
+  models:
+  data:

@@ -1,0 +1,11 @@
+# A chatbot with its own character and its own knowledge.
+book = knowledge("""Napoli pizzeria opens 18:00 to 01:00, closed on Mondays.
+The margherita costs 8 euros and the special 11 euros. Free delivery over 15 euros.""")
+
+agent Mario:
+    goal "You answer pizzeria customers in a friendly, short way. Search the knowledge before answering."
+    tools book.search
+
+app "Napoli Pizzeria":
+    title "Talk to Mario"
+    chat Mario, hello="Hi! What would you like?"

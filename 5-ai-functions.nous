@@ -1,0 +1,22 @@
+# An ai function has no code, it has an instruction. The type after -> is checked.
+from dataclasses import dataclass
+
+@dataclass
+class Recipe:
+    name: str
+    minutes: int
+    ingredients: list[str]
+
+ai def think_of_recipe(ingredients: str) -> Recipe:
+    "Suggest one easy recipe with these ingredients: {ingredients}"
+
+ai def mood(message: str) -> bool:
+    "Is this message happy? {message}"
+
+r = think_of_recipe("eggs, tomato, feta")
+print r.name, f"({r.minutes} minutes)"
+for item in r.ingredients:
+    print "-", item
+
+print "Happy?", mood("I passed my exams!")
+print ask "Tell me a joke about programmers, in one sentence"

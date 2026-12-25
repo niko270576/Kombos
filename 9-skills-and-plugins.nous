@@ -1,0 +1,29 @@
+# Skills teach the AI how to work. Plugins give it tools, and give you new commands.
+# You add them with a comment or with a line of code:
+
+# skill: plain-english
+plugin "useful"
+
+# The plugin brought the commands repeat and dice
+repeat 2:
+    dice 6
+
+# You can make your own commands too
+command greet(name, times=1):
+    for i in range(times): print "Hello", name
+greet "Nick"
+greet "Maria", times=2
+
+# And your own skill, together with a tool
+def ticket_price(age: int):
+    "Says how much the ticket costs"
+    return "5 euros" if age < 18 else "9 euros"
+
+skill Cinema:
+    description "For questions from cinema customers"
+    instructions "Answer in one sentence and always say the price."
+    tools ticket_price
+
+agent Cashier:
+    goal "You serve customers"
+print Cashier("We are 4 kids aged 12. How much will we pay in total?")

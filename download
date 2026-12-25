@@ -1,0 +1,10 @@
+data/
+μοντέλα/
+δεδομένα/
+__pycache__/
+*.pyc
+.env
+server.json
+usage.jsonl
+*.gguf
+*.pt

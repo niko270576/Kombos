@@ -1,0 +1,37 @@
+# A game with scenes, objects and events.
+scene "Start", 640, 400, "#1b1440":
+    object Title "text", 150, 110, 340, 46, color="#f7bd45", text="Spaceship"
+    object Play "button", 230, 220, 180, 56, color="#7061f5", text="Play"
+    when clicked(Play): goto("Game")
+
+scene "Game", 640, 400, "#0b1026":
+    state points = 0
+    state lives = 3
+    object Ship "emoji", 300, 330, 48, 48, text="🚀", move="arrows", speed=8
+    object Bullet "circle", 0, 0, 10, 10, color="#f7bd45", move="straight", angle=90, speed=12, start=0
+    object Enemy "emoji", 0, 0, 44, 44, text="👾", move="straight", angle=270, speed=3, start=0
+    object Board "text", 14, 10, 300, 24, color="white"
+
+    when each(0.9): Enemy.spawn(random.randint(0, 590), -40)
+    when tapped(" "):
+        Bullet.spawn(Ship)
+        sound("jump")
+    when hits(Bullet, Enemy):
+        Bullet.remove()
+        Enemy.remove()
+        points += 1
+        sound("point")
+    when hits(Enemy, Ship):
+        Enemy.remove()
+        lives -= 1
+        sound("hit")
+    when outside(Enemy): Enemy.remove()
+    when outside(Bullet): Bullet.remove()
+    Board.text = f"Points {points}   Lives {lives}"
+    if lives <= 0: goto("End")
+
+scene "End", 640, 400, "#3a1030":
+    object Message "text", 170, 130, 300, 40, color="white"
+    object Again "button", 230, 230, 180, 56, color="#dd4287", text="Again"
+    Message.text = f"You scored {points} points"
+    when clicked(Again): restart()

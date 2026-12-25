@@ -1,0 +1,13 @@
+# Nous is Python with its own commands. You can write them in English or in Greek.
+name = input("What's your name? ")
+print f"Hello {name}!"
+
+def factorial(n):
+    if n < 2: return 1
+    return n * factorial(n - 1)
+
+for i in range(1, 6):
+    print i, "->", factorial(i)
+
+# The pipe |> passes the result to the next function
+"one two three" |> str.split |> reversed |> list |> print

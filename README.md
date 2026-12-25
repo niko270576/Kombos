@@ -1,4 +1,3 @@
-[README (1).md](https://github.com/user-attachments/files/36839906/README.1.md)
 <p align="center">
   <img src="simata/Kombos.png" alt="Κόμβος" width="120">
 </p>

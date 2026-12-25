@@ -1,0 +1,17 @@
+nous 2
+# Your own chatbot from zero. It learns from questions and answers.
+# Here another AI, e.g. Claude, writes the examples, as the big companies do. This part is optional:
+# for a model that is from zero all the way, give it your own conversations with chats("file.jsonl").
+# The examples are saved to a file, so the second time it doesn't ask again.
+
+examples = make_data("cooking recipes for beginners", 200, using="claude")
+
+model Chef:
+    size "small"
+
+train Chef, examples, steps=800
+print Chef.chat("How do I make an omelette?")
+
+# An app to talk to it:
+app "My chef":
+    chat Chef

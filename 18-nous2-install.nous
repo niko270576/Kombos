@@ -1,0 +1,6 @@
+nous 2
+# Finds your graphics card and installs the right version of PyTorch. Run it once on each machine.
+# With "all" it also installs what you need for ready-made models and data from Hugging Face.
+
+install("all")
+devices()

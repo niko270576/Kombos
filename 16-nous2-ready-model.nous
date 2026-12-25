@@ -1,0 +1,18 @@
+nous 2
+# Optional: take a ready-made open model and train it on your own data.
+# With LoRA it only learns a small correction, so it fits on an ordinary graphics card.
+# Needs: install("all"), and internet the first time to download the model.
+
+mine = [
+    {"question": "What are the shop's opening hours?", "answer": "We are open Monday to Saturday, 9 am to 9 pm."},
+    {"question": "Do you deliver?", "answer": "Yes, all over town, free for orders over 20 euros."},
+    {"question": "Where are you?", "answer": "At 12 Hermes Street, next to the square."},
+]
+
+model Clerk:
+    base "Qwen/Qwen3-0.6B"        # any name from huggingface.co
+    lora 16                        # lora 0 for full training, needs much more memory
+
+train Clerk, chats(mine * 30), steps=200
+print Clerk.chat("What time do you open?")
+export Clerk, "clerk"              # goes into Ollama's list

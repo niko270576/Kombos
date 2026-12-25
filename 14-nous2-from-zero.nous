@@ -1,0 +1,23 @@
+nous 2
+# A language model from zero, with the same architecture as the big ones (RMSNorm, RoPE, SwiGLU, GQA).
+# No other model is used: it learns its own vocabulary from your data and starts with random weights.
+# It runs on any graphics card: NVIDIA, AMD, Intel, Apple, or on the CPU if you have no card.
+# If it says PyTorch is missing, open the example "nous2 install" and run it.
+
+# Data: here we make little stories. For your own, use texts("folder/") or texts("book.txt")
+who = ["the cat", "the dog", "the child", "the grandma", "the fisherman", "the teacher"]
+does = ["eats", "sees", "loves", "looks for", "makes", "paints"]
+what = ["an apple", "the bread", "the sea", "a book", "the sun", "a flower"]
+where = ["in the garden", "at home", "on the beach", "in the village", "on the mountain"]
+stories = "\n".join(f"{random.choice(who)} {random.choice(does)} {random.choice(what)} {random.choice(where)}." for _ in range(5000))
+
+model Storyteller:
+    size "tiny"          # or "small", "medium", "large", "1B", "7B", "70B"...
+    context 64           # how many tokens it sees at once
+
+plan Storyteller         # size, memory, data and time with your cards
+train Storyteller, texts(stories), steps=200, batch=16
+print Storyteller.write("the cat", 60)
+
+# Put it in Ollama's list, to talk to it like any other model:
+# export Storyteller
