@@ -1,6 +1,5 @@
 <p align="center">
-  <img src="<img width="512" height="512" alt="30cac0bd-50c4-40d1-9454-a964f27ce78b" src="https://github.com/user-attachments/assets/a9485e18-22a6-4068-aa88-56130ecaafe8" />
-">
+  <img src="<img width="140" height="140" alt="30cac0bd-50c4-40d1-9454-a964f27ce78b" src="https://github.com/user-attachments/assets/a9485e18-22a6-4068-aa88-56130ecaafe8" />">
 </p>
 
 <h1 align="center">Κόμβος</h1>
