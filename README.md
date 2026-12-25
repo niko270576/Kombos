@@ -1,5 +1,6 @@
+[README (2).md](https://github.com/user-attachments/files/36840084/README.2.md)
 <p align="center">
-  <img src="simata/Kombos.png" alt="Κόμβος" width="120">
+  <img src="Kombos-eikonidio.png" alt="Κόμβος" width="140">
 </p>
 
 <h1 align="center">Κόμβος</h1>
